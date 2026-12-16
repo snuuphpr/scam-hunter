@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scam Hunter</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(18, 18, 40, 0.97);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .grade-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .grade-btn {
+            padding: 13px 8px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            transition: transform 0.1s ease;
+        }
+
+        .grade-btn.full-width {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .grade-btn small {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .grade-btn:active { transform: scale(0.96); }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.06);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+        }
+
+        .lives { color: #ff6b6b; letter-spacing: 1px; font-size: 1.1rem; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .situation {
+            background: rgba(255,255,255,0.07);
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+            font-size: 1.05rem;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 14px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-scam { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .btn-safe { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        button:active { transform: scale(0.96); }
+
+        .feedback {
+            text-align: center;
+            padding: 11px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(56, 239, 125, 0.15);
+            color: #38ef7d;
+            display: block;
+        }
+
+        .feedback.wrong {
+            background: rgba(255, 65, 108, 0.15);
+            color: #ff6b6b;
+            display: block;
+        }
+
+        .motivation {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #feca57;
+            margin-bottom: 8px;
+            min-height: 18px;
+            font-weight: 600;
+        }
+
+        .explanation {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            display: none;
+            margin-bottom: 12px;
+        }
+
+        .next-btn, .restart-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .next-btn { display: none; }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .intro-text, .end-text {
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .final-score {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 6px 0 2px;
+            color: #feca57;
+            font-weight: bold;
+        }
+
+        .medal {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tips {
+            background: rgba(255,255,255,0.05);
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 0.87rem;
+            line-height: 1.45;
+            margin-top: 12px;
+        }
+
+        .tips li {
+            margin-bottom: 5px;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ÚVOD – výběr ročníku -->
+        <div id="intro" class="screen active">
+            <h1>Scam Hunter</h1>
+            <div class="subtitle">Poznej podvody na internetu</div>
+            <div class="intro-text">Vyber svůj ročník:</div>
+
+            <div class="grade-grid">
+                <button class="grade-btn" onclick="startGame(3)">3. ročník<br><small>Úplně snadné</small></button>
+                <button class="grade-btn" onclick="startGame(4)">4. ročník<br><small>Velmi snadné</small></button>
+                <button class="grade-btn" onclick="startGame(5)">5. ročník<br><small>Snadné</small></button>
+                <button class="grade-btn" onclick="startGame(6)">6. ročník<br><small>Střední</small></button>
+                <button class="grade-btn" onclick="startGame(7)">7. ročník<br><small>Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(8)">8. ročník<br><small>Pokročilé</small></button>
+                <button class="grade-btn full-width" onclick="startGame(9)">9. ročník<br><small>Expertní úroveň</small></button>
+            </div>
+        </div>
+
+        <!-- HRA -->
+        <div id="game" class="screen">
+            <h1>Scam Hunter</h1>
+
+            <div class="stats">
+                <div>Kolo <span id="round">1</span>/<span id="maxRounds">8</span></div>
+                <div>Skóre: <span id="score">0</span></div>
+                <div class="lives" id="lives">♥♥♥</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 12%"></div>
+            </div>
+
+            <div class="situation" id="situation">Načítám...</div>
+
+            <div class="buttons" id="buttons">
+                <button class="btn-scam" onclick="answer(true)">PODVOD</button>
+                <button class="btn-safe" onclick="answer(false)">BEZPEČNÉ</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            <div class="motivation" id="motivation"></div>
+            <div class="explanation" id="explanation"></div>
+            <button class="next-btn" id="nextBtn" onclick="nextRound()">Další otázka →</button>
+        </div>
+
+        <!-- KONEC -->
+        <div id="end" class="screen">
+            <h1>Konec hry</h1>
+            <div class="final-score" id="finalScore">0</div>
+            <div class="medal" id="medal"></div>
+            <div class="end-text" id="endMessage"></div>
+
+            <div class="tips">
+                <b>Pamatuj si:</b>
+                <ul>
+                    <li>Nikdy nepřipojuj peněženku na neznámé stránky</li>
+                    <li>Nekupuj herní účty ani „generátory“ od cizích lidí</li>
+                    <li>Vždy kontroluj přesnou adresu (doménu) stránky</li>
+                    <li>Když si nejsi jistý, poraď se s dospělým</li>
+                </ul>
+            </div>
+            <br>
+            <button class="restart-btn" onclick="showIntro()">Hrát znovu</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            // 3. a 4. ročník
+            easy: [
+                { text: "Někdo ti poslal odkaz: „Získej GTA 6 zdarma!“", isScam: true, explanation: "Hry se nedají stáhnout zdarma z cizích odkazů." },
+                { text: "Na stránce playstation.com si můžeš koupit hru.", isScam: false, explanation: "Oficiální obchod PlayStation Store je bezpečný." },
+                { text: "Někdo po tobě chce tvoje heslo.", isScam: true, explanation: "Heslo nikdy nikomu neříkej – ani kamarádovi nebo administrátorovi." },
+                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální stránka vývojářů je v pořádku." },
+                { text: "Někdo ti nabízí Fortnite účet za peníze.", isScam: true, explanation: "Kupovat účty od cizích lidí je zakázané a nebezpečné." },
+                { text: "Rodiče ti pomáhají koupit hru v oficiálním obchodě.", isScam: false, explanation: "S rodiči na ověřeném místě je nákup bezpečný." },
+                { text: "Někdo ti píše: „Vyhrál jsi cenu! Pošli údaje.“", isScam: true, explanation: "Nevyžádané zprávy o výhrách jsou vždy podvod." },
+                { text: "Přišel ti e-mail z adresy store.steampowered.com o slevě ve wishlistu.", isScam: false, explanation: "Doména steampowered.com patří přímo Steamu." },
+                { text: "Stránka vypadá divně a chce po tobě číslo platební karty.", isScam: true, explanation: "Když stránka vypadá podezřele, okamžitě ji zavři." },
+                { text: "Ve Fortnite se v Item Shopu objevil nový skin.", isScam: false, explanation: "To je běžná součást hry." }
+            ],
+
+            // 5. a 6. ročník
+            medium: [
+                { text: "Někdo ti na Discordu poslal odkaz na „GTA 6 zdarma“.", isScam: true, explanation: "Z cizích odkazů se hry nestahují – bývá v nich malware." },
+                { text: "Na oficiální stránce playstation.com je předprodej hry.", isScam: false, explanation: "Oficiální obchod je bezpečný." },
+                { text: "Někdo prodává Fortnite účet s Pirate Shop Tokenem.", isScam: true, explanation: "Kupovat herní účty je proti pravidlům a prodejce si účet může vzít zpět." },
+                { text: "Neznámá stránka po tobě chce připojit krypto peněženku.", isScam: true, explanation: "Nikdy nepřipojuj peněženku na neznámé weby." },
+                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální stránka Rockstaru je v pořádku." },
+                { text: "Na YouTube je video „FREE GTA 6 PC DOWNLOAD CRACK“.", isScam: true, explanation: "Falešné cracky jsou nejčastější cestou, jak si zavirovat PC." },
+                { text: "Ve Fortnite Item Shopu nakupuješ za V-Bucks přímo ve hře.", isScam: false, explanation: "Nákup přímo v rozhraní hry je bezpečný." },
+                { text: "Někdo po tobě chce heslo k Epic účtu, aby ti „nahrál skiny“.", isScam: true, explanation: "Nikdo ti skiny na účet nenahraje – jen ti účet ukradne." },
+                { text: "Přišel ti e-mail z adresy podpora@steaam-slevy.cz.", isScam: true, explanation: "Všimni si překlepu v adrese (steaam) – je to phishing." },
+                { text: "Stránka vypadá jako PlayStation, ale adresa je divná.", isScam: true, explanation: "Vždy kontroluj přesnou adresu v adresním řádku." },
+                { text: "Na Discordu ti píše bot, že jsi vyhrál 3 měsíce Discord Nitro zdarma přes odkaz.", isScam: true, explanation: "Falešné dárky Discord Nitro kradou přihlašovací tokeny." },
+                { text: "Někdo ti píše, že ti bude smazán účet, když ihned neklikneš na odkaz.", isScam: true, explanation: "Vytváření paniky a spěchu je klasický trik podvodníků." }
+            ],
+
+            // 7., 8. a 9. ročník
+            hard: [
+                { text: "Na Discordu ti někdo poslal odkaz na „GTA 6 Early Access“ za kryptoměnu.", isScam: true, explanation: "Rockstar neprodává hry přes Discord odkazy za krypto." },
+                { text: "Oficiální stránka playstation.com nabízí digitální hry.", isScam: false, explanation: "PlayStation Store je oficiální obchod." },
+                { text: "Někdo prodává Fortnite účet s Pirate Shop Tokenem za tisíce korun.", isScam: true, explanation: "Nákup účtů porušuje podmínky Epic Games a téměř vždy končí podvodem." },
+                { text: "Stránka chce, abys připojil peněženku a „zkontroloval nárok“ na airdrop.", isScam: true, explanation: "Podpis transakce na takovém webu ti může vybílit celou peněženku." },
+                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální doména je bezpečná." },
+                { text: "YouTube video slibuje „pracovní PC verzi GTA 6“ ke stažení v popisku.", isScam: true, explanation: "Odkazy v popisku těchto videí obsahují infostealery (kradou hesla z prohlížeče)." },
+                { text: "Ve Fortnite během sezóny Treasure Hunters padal z truhel vzácný Pirate Shop Token.", isScam: false, explanation: "Šlo o reálný, extrémně vzácný oficiální item přímo ve hře (pozor ale na falešné generátory mimo hru)." },
+                { text: "Telegram bot nabízí „GTA 6 Beta Key“ za kryptoměnu.", isScam: true, explanation: "Oficiální beta klíče se na Telegramu neprodávají." },
+                { text: "Vidíš ověřený účet @RockstarGames s odkazem na jejich oficiální web.", isScam: false, explanation: "Ověřené oficiální účty s pravou doménou jsou v pořádku." },
+                { text: "Stránka vypadá jako PlayStation Store, ale adresa je „playstatlon.com“.", isScam: true, explanation: "Typický typosquatting – místo písmene „i“ je malé „L“." },
+                { text: "Někdo nabízí program (.exe) na automatické hledání vzácných itemů ve hře.", isScam: true, explanation: "Takové programy jsou buď podvod s virem, nebo vedou k trvalému banu." },
+                { text: "Prodáváš věc na Vinted a kupující ti pošle odkaz, ať zadáš údaje z karty pro „přijetí platby“.", isScam: true, explanation: "Pro přijetí peněz se nikdy nezadává CVC kód ani platnost karty." },
+                { text: "Někdo po tobě chce 12 slov (seed phrase) k peněžence kvůli ověření.", isScam: true, explanation: "Seed phrase je hlavní klíč k peněžence – nikdy ji nikam nezadávej." },
+                { text: "Někdo ti na Discordu pošle QR kód, ať ho naskenuješ mobilem pro „ověření věku na serveru“.", isScam: true, explanation: "Naskenováním cizího Discord QR kódu mu předáš přihlášení ke svému účtu." }
+            ]
+        };
+
+        const motivations = [
+            "Dobrá práce!", "Jsi ostražitý!", "Výborně!", "Tak se to dělá!",
+            "Máš to!", "Správně uvažuješ!", "Jen tak dál!", "Skvělý postřeh!"
+        ];
+
+        let situations = [];
+        let score = 0;
+        let lives = 3;
+        let round = 1;
+        let maxRounds = 8;
+        let streak = 0;
+        let current = null;
+        let used = [];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showIntro() {
+            showScreen('intro');
+        }
+
+        function startGame(grade) {
+            if (grade <= 4) {
+                situations = [...questions.easy];
+                maxRounds = 7;
+            } else if (grade <= 6) {
+                situations = [...questions.medium];
+                maxRounds = 8;
+            } else if (grade <= 8) {
+                situations = [...questions.hard];
+                maxRounds = 10;
+            } else {
+                situations = [...questions.hard];
+                maxRounds = 12;
+            }
+
+            score = 0;
+            lives = 3;
+            round = 1;
+            streak = 0;
+            used = [];
+
+            document.getElementById('maxRounds').textContent = maxRounds;
+            loadQuestion();
+            showScreen('game');
+        }
+
+        function updateStats() {
+            document.getElementById('round').textContent = round;
+            document.getElementById('score').textContent = score;
+            document.getElementById('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
+            document.getElementById('progress').style.width = Math.min((round / maxRounds * 100), 100) + '%';
+        }
+
+        function getSituation() {
+            let available = situations.filter((_, i) => !used.includes(i));
+            if (available.length === 0) {
+                used = [];
+                available = [...situations];
+            }
+            const item = available[Math.floor(Math.random() * available.length)];
+            used.push(situations.indexOf(item));
+            return item;
+        }
+
+        function loadQuestion() {
+            current = getSituation();
+            document.getElementById('situation').textContent = current.text;
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('explanation').style.display = 'none';
+            document.getElementById('motivation').textContent = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('buttons').style.display = 'grid';
+            updateStats();
+        }
+
+        function nextRound() {
+            round++;
+            if (lives <= 0 || round > maxRounds) {
+                endGame();
+                return;
+            }
+            loadQuestion();
+        }
+
+        function answer(playerSaysScam) {
+            const correct = playerSaysScam === current.isScam;
+            const feedback = document.getElementById('feedback');
+            const explanation = document.getElementById('explanation');
+            const motivation = document.getElementById('motivation');
+
+            document.getElementById('buttons').style.display = 'none';
+
+            if (correct) {
+                score += 10;
+                streak++;
+                feedback.textContent = '✓ Správně! +10 bodů';
+                feedback.className = 'feedback correct';
+                const baseMsg = motivations[Math.floor(Math.random() * motivations.length)];
+                motivation.textContent = streak >= 3 ? `${baseMsg} (Série ${streak}× 🔥)` : baseMsg;
+            } else {
+                lives--;
+                streak = 0;
+                feedback.textContent = '✗ Špatně. Ztrácíš 1 život.';
+                feedback.className = 'feedback wrong';
+                motivation.textContent = '';
+                if (navigator.vibrate) navigator.vibrate(150);
+            }
+
+            explanation.textContent = current.explanation;
+            explanation.style.display = 'block';
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+            updateStats();
+        }
+
+        function endGame() {
+            document.getElementById('finalScore').textContent = score + ' bodů';
+
+            let medal = '';
+            let msg = '';
+            const maxScore = maxRounds * 10;
+
+            if (score >= maxScore * 0.9) {
+                medal = '🏆 SCAM HUNTER';
+                msg = 'Perfektní! Jsi opravdový lovec podvodů.';
+            } else if (score >= maxScore * 0.7) {
+                medal = '🥇 ZLATÁ MEDAILE';
+                msg = 'Výborný výsledek!';
+            } else if (score >= maxScore * 0.5) {
+                medal = '🥈 STŘÍBRNÁ MEDAILE';
+                msg = 'Dobrá práce! Ještě trochu tréninku.';
+            } else {
+                medal = '🥉 BRONZOVÁ MEDAILE';
+                msg = 'Neva, zkus to znovu. Příště to bude lepší!';
+            }
+
+            document.getElementById('medal').textContent = medal;
+            document.getElementById('endMessage').textContent = msg;
+            showScreen('end');
+        }
+    </script>
+</body>
+</html>
