@@ -121,4 +121,148 @@
                 { text: "Někdo ti nabízí „nedetekovatelný cheat“ nebo „hack“ v zaheslovaném archivu s návodem na vypnutí ochrany.", isScam: true, explanation: "Zaheslované archivy a vypínání ochrany jsou častou cestou, jak šířit infostealery." },
                 { text: "Někdo ti píše vyděračskou zprávu, že má tvoje soukromé údaje nebo fotky a chce zaplatit, jinak je zveřejní.", isScam: true, explanation: "Na vydírání neplať, důkazy si ulož, účet zablokuj a obrať se na dospělé nebo policii." },
                 { text: "Stránka vypadá jako známý obchod nebo služba, ale používá podvrženou doménu nebo záměnu podobných znaků.", isScam: true, explanation: "Vždy kontroluj přesnou doménu před zadáním hesla nebo citlivých údajů." },
-                { text: "Před přihlášením si zkontroluješ přesnou doménu v adresním řádku a použiješ správce hesel.", isScam: false, explanation: "Správce hesel navíc nevyplní heslo na falešné doméně, která neodpoví
+                { text: "Před přihlášením si zkontroluješ přesnou doménu v adresním řádku a použiješ správce hesel.", isScam: false, explanation: "Správce hesel navíc nevyplní heslo na falešné doméně, která neodpovídá uloženému webu." },
+                { text: "Používáš hardwarový klíč nebo autentizační aplikaci (místo přeposílání kódů) a kontroluješ aktivní relace.", isScam: false, explanation: "Silné dvoufázové ověření a hlídání aktivních relací výrazně zvyšuje bezpečnost účtu." },
+                { text: "Nainstaluješ bezpečnostní aktualizaci systému i prohlížeče hned po vydání a omezíš zbytečná oprávnění aplikací.", isScam: false, explanation: "Aktualizace záplatují známé zranitelnosti a omezení oprávnění snižuje dopad případného průniku." },
+                { text: "U důležitých účtů máš nastavené záložní kódy na bezpečném místě a nepoužíváš stejné heslo na více webech.", isScam: false, explanation: "Oddělená hesla a bezpečně uložené záložní kódy chrání přístup k účtu." },
+                { text: "Přijde ti e-mail z adresy, která vypadá podobně jako oficiální doména, ale má navíc slovo v subdoméně před lomítkem či tečkou.", isScam: true, explanation: "Útočníci často dávají značku do subdomény (např. bezpecnost-ucet.neznamy-web.cz) – rozhodující je hlavní doména." },
+                { text: "Cizí web tě přesměruje na přihlašovací okno uvnitř běžné stránky místo oficiálního přihlášení.", isScam: true, explanation: "Falešná modální okna uvnitř webu mohou imitovat přihlášení a krást hesla." },
+                { text: "Na webu se ti někdo snaží vnutit stažení a spuštění podepsaného či nepodepsaného skriptu z neznámého zdroje pod záminkou „ověření prohlížeče“.", isScam: true, explanation: "Skripty z neověřených webů mohou číst data ze schránky, souborů nebo nainstalovat trojského koně." },
+                { text: "Zkontroluješ oprávnění připojených aplikací třetích stran u svého účtu a odebereš ty, které už nepoužíváš nebo jim nedůvěřuješ.", isScam: false, explanation: "Odebírání nevyužívaných OAuth / třetích aplikací omezuje riziko zneužití přístupu k účtu." },
+                { text: "Útočník se ti snaží vnutit „bezpečnostní“ hovor nebo vzdálený přístup do zařízení, aby prý pomohl vyřešit napadený účet.", isScam: true, explanation: "Vzdálený přístup k zařízení (AnyDesk, TeamViewer apod.) od cizích lidí při „řešení problému“ je častý podvod." },
+                { text: "Při stahování softwaru si ověříš oficiální zdroj a případně kontrolní součet (hash), místo abys věřil náhodným mirrorům nebo reklamním tlačítkům.", isScam: false, explanation: "Ověření zdroje a integrity souboru pomáhá odhalit upravené nebo podvržené instalačky." },
+                { text: "Někdo tě tlačí, abys převedl peníze nebo digitální aktiva na „bezpečnou“ adresu kvůli údajnému vyšetřování nebo ochraně účtu.", isScam: true, explanation: "Žádná instituce ani podpora po tobě nebude chtít přesun peněz na „bezpečnou“ adresu." },
+                { text: "V nastavení účtu máš aktivní upozornění na nová přihlášení a změny bezpečnostních údajů (e-mail, heslo, 2FA).", isScam: false, explanation: "Upozornění na bezpečnostní změny ti umožní rychle zareagovat, pokud někdo změní údaje bez tvého vědomí." },
+                { text: "Odkaz v chatu používá znaky z jiné abecedy (např. cyrilici), které vypadají stejně jako latinka, aby napodobil známý web.", isScam: true, explanation: "Homograph útoky využívají vizuálně podobné znaky – pomůže kontrola skutečné adresy a správce hesel." },
+                { text: "Někdo ti po získání starého uniklého hesla z jiného webu tvrdí, že má přístup k tvému zařízení, a žádá výkupné.", isScam: true, explanation: "Staré heslo z cizího úniku dat neznamená přístup ke kameře ani počítači – změň heslo a zapni 2FA." },
+                { text: "Na veřejné nebo sdílené síti omezíš citlivé akce, používáš šifrované spojení (HTTPS) a hlídáš, zda tě prohlížeč neupozorňuje na neplatný certifikát.", isScam: false, explanation: "Varování na neplatný certifikát nebo podezřelé spojení je důležité brát vážně." },
+                { text: "Někdo tě žádá o přeposlání e-mailu s hlavičkou nebo přihlašovacím odkazem pro „ověření“, ačkoliv jde o odkaz na reset hesla nebo přihlášení.", isScam: true, explanation: "Přihlašovací a resetovací odkazy jsou citlivé – přeposláním můžeš třetí osobě usnadnit přístup." },
+                { text: "Používáš passkeys nebo ověřenou autentizační aplikaci a nikdy neposíláš kódy ani schválení na základě cizí výzvy.", isScam: false, explanation: "Passkeys a moderní 2FA výrazně snižují riziko phishingu ve srovnání s přeposíláním kódů." },
+                { text: "Někdo ti nabízí „výhodný nákup“ nebo „kód“ mimo oficiální obchod s tím, že zaplatíš předem a kód ti přijde později, ale prodejce nemá žádnou ověřenou historii.", isScam: true, explanation: "Platby předem za digitální kódy nebo služby od neověřených účtů končí často nedodáním zboží." }
+            ]
+        };
+
+        const motivations = [
+            "Dobrá práce!", "Jsi ostražitý!", "Výborně!", "Tak se to dělá!",
+            "Máš to!", "Správně uvažuješ!", "Jen tak dál!", "Skvělý postřeh!"
+        ];
+
+        let situations = [];
+        let currentGrade = 3;
+        let score = 0;
+        let lives = 3;
+        let round = 1;
+        let maxRounds = 30;
+        let streak = 0;
+        let current = null;
+        let used = [];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showIntro() {
+            showScreen('intro');
+        }
+
+        function startGame(grade) {
+            currentGrade = grade;
+
+            if (grade <= 5) {
+                situations = [...questions.young];
+                maxRounds = 30;
+            } else if (grade <= 8) {
+                situations = [...questions.mid];
+                maxRounds = 30;
+            } else {
+                situations = [...questions.hard];
+                maxRounds = 30;
+            }
+
+            score = 0;
+            lives = 3;
+            round = 1;
+            streak = 0;
+            used = [];
+
+            document.getElementById('maxRounds').textContent = maxRounds;
+            loadQuestion();
+            showScreen('game');
+        }
+
+        function updateStats() {
+            document.getElementById('round').textContent = round;
+            document.getElementById('score').textContent = score;
+            document.getElementById('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
+            document.getElementById('progress').style.width = Math.min((round / maxRounds * 100), 100) + '%';
+        }
+
+        function getSituation() {
+            let available = situations.filter((_, i) => !used.includes(i));
+            if (available.length === 0) {
+                used = [];
+                available = [...situations];
+            }
+            const item = available[Math.floor(Math.random() * available.length)];
+            used.push(situations.indexOf(item));
+            return item;
+        }
+
+        function loadQuestion() {
+            current = getSituation();
+
+            const visualBox = document.getElementById('visualBox');
+            const situationEl = document.getElementById('situation');
+
+            situationEl.classList.remove('young', 'mid-detailed');
+
+            if (currentGrade <= 5) {
+                visualBox.innerHTML = art[current.art] || art.scamAlert;
+                visualBox.classList.add('active');
+                situationEl.classList.add('young');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.remove('active');
+                if (currentGrade <= 8) {
+                    situationEl.classList.add('mid-detailed');
+                }
+            }
+
+            situationEl.textContent = current.text;
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('explanation').style.display = 'none';
+            document.getElementById('motivation').textContent = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('buttons').style.display = 'grid';
+            updateStats();
+        }
+
+        function nextRound() {
+            round++;
+            if (lives <= 0 || round > maxRounds) {
+                endGame();
+                return;
+            }
+            loadQuestion();
+        }
+
+        function answer(playerSaysScam) {
+            const correct = playerSaysScam === current.isScam;
+            const feedback = document.getElementById('feedback');
+            const explanation = document.getElementById('explanation');
+            const motivation = document.getElementById('motivation');
+
+            document.getElementById('buttons').style.display = 'none';
+
+            if (correct) {
+                score += 10;
+                streak++;
+                feedback.textContent = '✓ Správně! +10 bodů';
+                feedback.className = 'feedback correct';
+                const baseMsg = motivations[Math.floor(Math.random() * motivations.length)];
+                motivation.textContent = streak >= 3 ? `${baseMsg} (Série ${streak}× 🔥)` : baseMsg;
+            } else {
+                lives--;
+                streak = 0;
+                feedback.textContent = '✗ Špatně
