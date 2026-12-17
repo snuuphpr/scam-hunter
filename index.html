@@ -20,7 +20,7 @@
 
         .container {
             width: 100%;
-            max-width: 440px;
+            max-width: 450px;
             background: rgba(18, 18, 40, 0.97);
             border-radius: 20px;
             padding: 20px;
@@ -106,6 +106,27 @@
             transition: width 0.4s ease;
         }
 
+        .visual-box {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .visual-box.active {
+            display: flex;
+        }
+
+        .visual-box svg {
+            width: 100%;
+            max-width: 260px;
+            height: 120px;
+        }
+
         .situation {
             background: rgba(255,255,255,0.07);
             padding: 16px;
@@ -113,9 +134,22 @@
             margin-bottom: 14px;
             line-height: 1.5;
             font-size: 1.05rem;
-            min-height: 110px;
+            min-height: 96px;
             display: flex;
             align-items: center;
+        }
+
+        .situation.young {
+            font-size: 1.02rem;
+            line-height: 1.4;
+            min-height: 76px;
+            padding: 14px;
+        }
+
+        .situation.mid-detailed {
+            font-size: 0.98rem;
+            line-height: 1.58;
+            min-height: 132px;
         }
 
         .buttons {
@@ -244,12 +278,12 @@
             <div class="intro-text">Vyber svůj ročník:</div>
 
             <div class="grade-grid">
-                <button class="grade-btn" onclick="startGame(3)">3. ročník<br><small>Úplně snadné</small></button>
-                <button class="grade-btn" onclick="startGame(4)">4. ročník<br><small>Velmi snadné</small></button>
-                <button class="grade-btn" onclick="startGame(5)">5. ročník<br><small>Snadné</small></button>
-                <button class="grade-btn" onclick="startGame(6)">6. ročník<br><small>Střední</small></button>
-                <button class="grade-btn" onclick="startGame(7)">7. ročník<br><small>Těžší</small></button>
-                <button class="grade-btn" onclick="startGame(8)">8. ročník<br><small>Pokročilé</small></button>
+                <button class="grade-btn" onclick="startGame(3)">3. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(4)">4. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(5)">5. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(6)">6. ročník<br><small>Více textu • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(7)">7. ročník<br><small>Více textu • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(8)">8. ročník<br><small>Více textu • Těžší</small></button>
                 <button class="grade-btn full-width" onclick="startGame(9)">9. ročník<br><small>Expertní úroveň</small></button>
             </div>
         </div>
@@ -259,14 +293,16 @@
             <h1>Scam Hunter</h1>
 
             <div class="stats">
-                <div>Kolo <span id="round">1</span>/<span id="maxRounds">8</span></div>
+                <div>Kolo <span id="round">1</span>/<span id="maxRounds">14</span></div>
                 <div>Skóre: <span id="score">0</span></div>
                 <div class="lives" id="lives">♥♥♥</div>
             </div>
 
             <div class="progress-bar">
-                <div class="progress-fill" id="progress" style="width: 12%"></div>
+                <div class="progress-fill" id="progress" style="width: 7%"></div>
             </div>
+
+            <div class="visual-box" id="visualBox"></div>
 
             <div class="situation" id="situation">Načítám...</div>
 
@@ -292,7 +328,7 @@
                 <b>Pamatuj si:</b>
                 <ul>
                     <li>Nikdy nepřipojuj peněženku na neznámé stránky</li>
-                    <li>Nekupuj herní účty ani „generátory“ od cizích lidí</li>
+                    <li>Nekupuj účty ani „generátory“ od cizích lidí</li>
                     <li>Vždy kontroluj přesnou adresu (doménu) stránky</li>
                     <li>Když si nejsi jistý, poraď se s dospělým</li>
                 </ul>
@@ -303,53 +339,110 @@
     </div>
 
     <script>
+        const art = {
+            hackerSteal: `
+                <svg viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="12" y="14" width="110" height="72" rx="8" fill="#181b34" stroke="#ff6b6b" stroke-width="2"/>
+                    <text x="22" y="34" fill="#ff6b6b" font-size="10" font-family="monospace">USER: ****</text>
+                    <text x="22" y="50" fill="#feca57" font-size="10" font-family="monospace">PASS: ••••••••</text>
+                    <rect x="22" y="60" width="88" height="12" rx="4" fill="#ff416c" opacity="0.25"/>
+                    <text x="32" y="69" fill="#ff8fa3" font-size="9" font-family="monospace">STEALING DATA</text>
+                    <path d="M126 50 L158 50" stroke="#ff6b6b" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <polygon points="158,45 168,50 158,55" fill="#ff6b6b"/>
+                    <circle cx="204" cy="40" r="18" fill="#2b2d42" stroke="#feca57" stroke-width="2"/>
+                    <path d="M188 34 L220 34" stroke="#feca57" stroke-width="2.5"/>
+                    <path d="M192 34 L196 22 L212 22 L216 34 Z" fill="#111322" stroke="#feca57" stroke-width="1.5"/>
+                    <circle cx="198" cy="41" r="2.2" fill="#ff6b6b"/>
+                    <circle cx="210" cy="41" r="2.2" fill="#ff6b6b"/>
+                    <path d="M180 86 C180 68 228 68 228 86" fill="#2b2d42" stroke="#feca57" stroke-width="2"/>
+                    <rect x="164" y="86" width="80" height="22" rx="5" fill="#181b34" stroke="#667eea" stroke-width="2"/>
+                    <text x="174" y="100" fill="#38ef7d" font-size="9" font-family="monospace">010110 HACK</text>
+                </svg>`,
+            scamAlert: `
+                <svg viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="35" y="14" width="190" height="90" rx="10" fill="#181b34" stroke="#ff416c" stroke-width="2"/>
+                    <rect x="35" y="14" width="190" height="22" rx="10" fill="#ff416c" opacity="0.25"/>
+                    <circle cx="49" cy="25" r="4" fill="#ff6b6b"/>
+                    <circle cx="61" cy="25" r="4" fill="#feca57"/>
+                    <circle cx="73" cy="25" r="4" fill="#38ef7d"/>
+                    <polygon points="130,43 114,72 146,72" fill="#feca57" opacity="0.2" stroke="#feca57" stroke-width="2"/>
+                    <text x="127" y="67" fill="#feca57" font-size="18" font-weight="bold">!</text>
+                    <text x="72" y="92" fill="#ff8fa3" font-size="11" font-family="sans-serif">POZOR NA PODVODNÝ ODKAZ</text>
+                </svg>`,
+            safeShield: `
+                <svg viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="32" y="18" width="196" height="84" rx="10" fill="#181b34" stroke="#38ef7d" stroke-width="2"/>
+                    <path d="M130 30 L152 39 V58 C152 72 142 81 130 86 C118 81 108 72 108 58 V39 L130 30 Z" fill="#11998e" opacity="0.35" stroke="#38ef7d" stroke-width="2.2"/>
+                    <path d="M121 58 L127 64 L140 50" stroke="#38ef7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="84" y="96" fill="#38ef7d" font-size="10" font-family="sans-serif">OVĚŘENÝ ZDROJ</text>
+                </svg>`
+        };
+
         const questions = {
-            // 3. a 4. ročník
-            easy: [
-                { text: "Někdo ti poslal odkaz: „Získej GTA 6 zdarma!“", isScam: true, explanation: "Hry se nedají stáhnout zdarma z cizích odkazů." },
-                { text: "Na stránce playstation.com si můžeš koupit hru.", isScam: false, explanation: "Oficiální obchod PlayStation Store je bezpečný." },
-                { text: "Někdo po tobě chce tvoje heslo.", isScam: true, explanation: "Heslo nikdy nikomu neříkej – ani kamarádovi nebo administrátorovi." },
-                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální stránka vývojářů je v pořádku." },
-                { text: "Někdo ti nabízí Fortnite účet za peníze.", isScam: true, explanation: "Kupovat účty od cizích lidí je zakázané a nebezpečné." },
-                { text: "Rodiče ti pomáhají koupit hru v oficiálním obchodě.", isScam: false, explanation: "S rodiči na ověřeném místě je nákup bezpečný." },
-                { text: "Někdo ti píše: „Vyhrál jsi cenu! Pošli údaje.“", isScam: true, explanation: "Nevyžádané zprávy o výhrách jsou vždy podvod." },
-                { text: "Paní učitelka ti poslala odkaz na školní web nebo Google Učebnu.", isScam: false, explanation: "Ověřené odkazy ze školy jsou bezpečné." },
-                { text: "Stránka vypadá divně a chce po tobě číslo platební karty.", isScam: true, explanation: "Když stránka vypadá podezřele, okamžitě ji zavři." },
-                { text: "Ve Fortnite se v Item Shopu objevil nový skin.", isScam: false, explanation: "To je běžná součást hry." }
+            // 3., 4. a 5. ročník – obrázky + málo textu + těžší situace
+            young: [
+                { art: "hackerSteal", text: "„Dej mi heslo, pošlu ti výhru.“", isScam: true, explanation: "Heslo nikomu nedávej. Takhle podvodník ukradne účet." },
+                { art: "scamAlert", text: "„Máš vir! Stáhni si tento soubor.“", isScam: true, explanation: "Cizí soubory z vyskakovacích oken mohou zavirovat zařízení." },
+                { art: "safeShield", text: "Odkaz na školní web od učitele.", isScam: false, explanation: "Ověřený odkaz ze školy je bezpečný." },
+                { art: "hackerSteal", text: "Cizí hráč chce kód z SMS.", isScam: true, explanation: "Ověřovací kód z SMS nikomu neposílej." },
+                { art: "scamAlert", text: "„Vyhrál jsi! Zadej číslo karty.“", isScam: true, explanation: "Pro výhru se nikdy nezadává platební karta." },
+                { art: "safeShield", text: "Nákup aplikace s rodiči v obchodě.", isScam: false, explanation: "S rodiči v oficiálním obchodě je to v pořádku." },
+                { art: "hackerSteal", text: "Web chce přihlášení pro „zdarma skin“.", isScam: true, explanation: "Falešné stránky kradou přihlašovací údaje." },
+                { art: "scamAlert", text: "„Účet smažeme, klikni hned sem!“", isScam: true, explanation: "Umělý spěch a strach používají podvodníci." },
+                { art: "safeShield", text: "Běžná aktualizace aplikace v obchodě.", isScam: false, explanation: "Oficiální aktualizace v obchodě je bezpečná." },
+                { art: "hackerSteal", text: "Cizí člověk chce fotku pokoje i adresu.", isScam: true, explanation: "Osobní údaje a fotky cizím lidem neposílej." },
+                { art: "scamAlert", text: "„Generátor mincí zdarma“ na cizím webu.", isScam: true, explanation: "Takové generátory jsou podvod nebo virus." },
+                { art: "safeShield", text: "Kamarád ti pošle odkaz na známý web.", isScam: false, explanation: "Známý a ověřený web je v pořádku." },
+                { art: "hackerSteal", text: "„Pošli mi svůj účet, vylepším ti ho.“", isScam: true, explanation: "Nikdo ti účet nevylepší – jen ho vezme." },
+                { art: "scamAlert", text: "Neznámý odkaz s překlepem v názvu webu.", isScam: true, explanation: "Překlep v adrese často znamená falešnou stránku." },
+                { art: "safeShield", text: "Zapnuté dvoufázové ověření u účtu.", isScam: false, explanation: "Dvoufázové ověření chrání účet před hackerským útokem." },
+                { art: "hackerSteal", text: "„Naskenuj můj QR kód pro ověření.“", isScam: true, explanation: "Cizí QR kód může předat přístup k tvému účtu." },
+                { art: "scamAlert", text: "„Pošli věc první, pak ti pošlu peníze.“", isScam: true, explanation: "Poslat věc předem cizímu člověku je velký podvod." },
+                { art: "safeShield", text: "Odhlášení ze školního PC po skončení.", isScam: false, explanation: "Odhlášení na cizím počítači je dobrý návyk." },
+                { art: "hackerSteal", text: "Web chce PIN ke kartě kvůli ověření věku.", isScam: true, explanation: "PIN se nikdy nikam nezadává pro ověření věku." },
+                { art: "scamAlert", text: "Zpráva od „kamaráda“: „Půjč mi kód, ztratil jsem mobil.“", isScam: true, explanation: "Účet kamaráda mohl být napaden – ověř to jinak." }
             ],
 
-            // 5. a 6. ročník
-            medium: [
-                { text: "Někdo ti na Discordu poslal odkaz na „GTA 6 zdarma“.", isScam: true, explanation: "Z cizích odkazů se hry nestahují – bývá v nich malware." },
-                { text: "Na oficiální stránce playstation.com je předprodej hry.", isScam: false, explanation: "Oficiální obchod je bezpečný." },
-                { text: "Někdo prodává Fortnite účet s Pirate Shop Tokenem.", isScam: true, explanation: "Kupovat herní účty je proti pravidlům a prodejce si účet může vzít zpět." },
-                { text: "Neznámá stránka po tobě chce připojit krypto peněženku.", isScam: true, explanation: "Nikdy nepřipojuj peněženku na neznámé weby." },
-                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální stránka Rockstaru je v pořádku." },
-                { text: "Na YouTube je video „FREE GTA 6 PC DOWNLOAD CRACK“.", isScam: true, explanation: "Falešné cracky jsou nejčastější cestou, jak si zavirovat PC." },
-                { text: "Ve Fortnite Item Shopu nakupuješ za V-Bucks přímo ve hře.", isScam: false, explanation: "Nákup přímo v rozhraní hry je bezpečný." },
-                { text: "Někdo po tobě chce heslo k Epic účtu, aby ti „nahrál skiny“.", isScam: true, explanation: "Nikdo ti skiny na účet nenahraje – jen ti účet ukradne." },
-                { text: "Přišel ti e-mail z adresy podpora@playstatlon-slevy.cz.", isScam: true, explanation: "Všimni si překlepu v adrese (playstatlon) – je to phishing." },
-                { text: "Stránka vypadá jako PlayStation, ale adresa je divná.", isScam: true, explanation: "Vždy kontroluj přesnou adresu v adresním řádku." },
-                { text: "Na Discordu ti píše bot, že jsi vyhrál 3 měsíce Discord Nitro zdarma přes odkaz.", isScam: true, explanation: "Falešné dárky Discord Nitro kradou přihlašovací tokeny." },
-                { text: "Někdo ti píše, že ti bude smazán účet, když ihned neklikneš na odkaz.", isScam: true, explanation: "Vytváření paniky a spěchu je klasický trik podvodníků." }
+            // 6., 7. a 8. ročník – více textu + těžší otázky
+            mid: [
+                { text: "Přišla ti zpráva z účtu, který vypadá jako známá podpora, a tvrdí, že na tvém účtu proběhlo podezřelé přihlášení. Odkaz vede na stránku s jinou doménou, kde máš hned zadat heslo i kód ze SMS.", isScam: true, explanation: "Podvodníci napodobují podporu a tlačí na rychlé přihlášení, aby ukradli heslo i 2FA kód." },
+                { text: "Na webu se ti objeví návod, že si máš zkopírovat textový příkaz a vložit ho do příkazového řádku v počítači, aby se ti prý opravilo načítání nebo odemkl obsah.", isScam: true, explanation: "Vkládání a spouštění cizích příkazů z webu může okamžitě stáhnout a spustit malware." },
+                { text: "Chceš se přihlásit na svůj účet a před zadáním hesla si ověříš, že adresa v řádku končí přesně na oficiální doméně služby a má platný certifikát.", isScam: false, explanation: "Kontrola přesné domény před přihlášením je jeden z nejlepších způsobů, jak nenaletět phishingu." },
+                { text: "Někdo ti v chatu pošle odkaz na „turnaj“ nebo „hlasování“ a chce, abys se přihlásil přes svůj herní či sociální účet, přestože stránka vypadá nedodělaně a nemá správnou adresu.", isScam: true, explanation: "Falešné turnaje a hlasování slouží ke sběru přihlašovacích údajů a tokenů." },
+                { text: "Kupující na bazaru ti napíše mimo platformu, že už poslal kurýra, a pošle odkaz, kam máš zadat číslo karty a bezpečnostní kód pro údajné přijetí platby.", isScam: true, explanation: "K přijetí peněz nikdo nepotřebuje bezpečnostní kód karty ani údaje pro platbu." },
+                { text: "Nainstaluješ si novou aplikaci z oficiálního obchodu, ale po spuštění chce přístup ke kontaktům, zprávám i obrazovce, ačkoliv to pro svou funkci vůbec nepotřebuje.", isScam: true, explanation: "Podezřelá oprávnění u neznámých nebo zbytečných aplikací mohou vést k úniku dat." },
+                { text: "Používáš správce hesel, který ti generuje unikátní hesla pro každý účet, takže když dojde k úniku dat na jednom cizím webu, ostatní účty zůstanou v bezpečí.", isScam: false, explanation: "Unikátní silná hesla zabrání tomu, aby se útočník dostal i na další účty." },
+                { text: "Ve vyhledávači klikneš na první sponzorovaný odkaz u známé služby, ale adresa v řádku má prohozená písmena a stránka po tobě chce obnovovací slova nebo heslo.", isScam: true, explanation: "Útočníci často platí reklamy na falešné weby (typosquatting) a kradou údaje." },
+                { text: "Někdo ti nabízí „exkluzivní nástroj“ nebo „cheat“ v archivu se heslem v popisu zprávy, aby ho prý nepoznal antivir, a chce, abys ho spustil.", isScam: true, explanation: "Zaheslované archivy a vypínání ochrany kvůli spuštění souboru jsou typické znaky malwaru." },
+                { text: "Na sociální síti ti někdo pošle QR kód a tvrdí, že když ho naskenuješ v mobilní aplikaci, ověříš tím svůj věk nebo odemkneš přístup.", isScam: true, explanation: "Naskenování cizího přihlašovacího QR kódu může přihlásit útočníka k tvému účtu." },
+                { text: "V nastavení účtu zkontroluješ seznam aktivních přihlášení a neznámé relace ze vzdáleného místa nebo jiného zařízení odhlásíš a změníš heslo.", isScam: false, explanation: "Kontrola aktivních relací a změna hesla pomůže rychle odříznout neoprávněný přístup." },
+                { text: "Dostaneš SMS o nedoplatku na doručení balíku s odkazem na stránku, která se tváří jako dopravce a požaduje zadání údajů z karty i potvrzení v bankovní aplikaci.", isScam: true, explanation: "Falešné zprávy o balících (smishing) cílí na údaje z karty a schválení platby." },
+                { text: "Někdo ti slibuje výměnu cenného digitálního předmětu a tvrdí, že musíš předem poslat svůj předmět „na ověření“ nebo „pro zprostředkovatele“.", isScam: true, explanation: "Posílání cenností předem nebo cizím „zprostředkovatelům“ končí téměř vždy krádeží." },
+                { text: "Na webu po tobě chtějí 12 nebo 24 slov (seed phrase) od peněženky, protože prý probíhá synchronizace nebo ověření účtu.", isScam: true, explanation: "Seed phrase je hlavní přístupový klíč k peněžence – kdo ji zná, může peníze okamžitě vybrat." },
+                { text: "Web po tobě chce připojit peněženku a podepsat zprávu nebo transakci na neznámé stránce slibující „odměnu zdarma“.", isScam: true, explanation: "Podpis na podvodném webu může umožnit vybrání prostředků z peněženky." },
+                { text: "V prohlížeči si zkontroluješ rozšíření, odstraníš staré nebo neznámé doplňky, které už nepoužíváš, a necháš jen ověřené.", isScam: false, explanation: "Škodlivá nebo zapomenutá rozšíření prohlížeče mohou číst stránky nebo krást session data." }
             ],
 
-            // 7., 8. a 9. ročník
+            // 9. ročník – expertní úroveň + těžší otázky
             hard: [
-                { text: "Na Discordu ti někdo poslal odkaz na „GTA 6 Early Access“ za kryptoměnu.", isScam: true, explanation: "Rockstar neprodává hry přes Discord odkazy za krypto." },
-                { text: "Oficiální stránka playstation.com nabízí digitální hry.", isScam: false, explanation: "PlayStation Store je oficiální obchod." },
-                { text: "Někdo prodává Fortnite účet s Pirate Shop Tokenem za tisíce korun.", isScam: true, explanation: "Nákup účtů porušuje podmínky Epic Games a téměř vždy končí podvodem." },
-                { text: "Stránka chce, abys připojil peněženku a „zkontroloval nárok“ na airdrop.", isScam: true, explanation: "Podpis transakce na takovém webu ti může vybílit celou peněženku." },
-                { text: "Kamarád ti poslal odkaz na rockstargames.com.", isScam: false, explanation: "Oficiální doména je bezpečná." },
-                { text: "YouTube video slibuje „pracovní PC verzi GTA 6“ ke stažení v popisku.", isScam: true, explanation: "Odkazy v popisku těchto videí obsahují infostealery (kradou hesla z prohlížeče)." },
-                { text: "Ve Fortnite během sezóny Treasure Hunters padal z truhel vzácný Pirate Shop Token.", isScam: false, explanation: "Šlo o reálný, extrémně vzácný oficiální item přímo ve hře (pozor ale na falešné generátory mimo hru)." },
-                { text: "Telegram bot nabízí „GTA 6 Beta Key“ za kryptoměnu.", isScam: true, explanation: "Oficiální beta klíče se na Telegramu neprodávají." },
-                { text: "Vidíš ověřený účet @RockstarGames s odkazem na jejich oficiální web.", isScam: false, explanation: "Ověřené oficiální účty s pravou doménou jsou v pořádku." },
-                { text: "Stránka vypadá jako PlayStation Store, ale adresa je „playstatlon.com“.", isScam: true, explanation: "Typický typosquatting – místo písmene „i“ je malé „L“." },
-                { text: "Někdo nabízí program (.exe) na automatické hledání vzácných itemů ve hře.", isScam: true, explanation: "Takové programy jsou buď podvod s virem, nebo vedou k trvalému banu." },
-                { text: "Prodáváš věc na Vinted a kupující ti pošle odkaz, ať zadáš údaje z karty pro „přijetí platby“.", isScam: true, explanation: "Pro přijetí peněz se nikdy nezadává CVC kód ani platnost karty." },
-                { text: "Někdo po tobě chce 12 slov (seed phrase) k peněžence kvůli ověření.", isScam: true, explanation: "Seed phrase je hlavní klíč k peněžence – nikdy ji nikam nezadávej." },
-                { text: "Někdo ti na Discordu pošle QR kód, ať ho naskenuješ mobilem pro „ověření věku na serveru“.", isScam: true, explanation: "Naskenováním cizího Discord QR kódu mu předáš přihlášení ke svému účtu." }
+                { text: "Na webu se tě někdo snaží přimět, abys zkopíroval a spustil příkaz v příkazovém řádku (PowerShell/CMD).", isScam: true, explanation: "Spouštění cizích příkazů z webu nebo chatu může okamžitě nainstalovat malware." },
+                { text: "Stránka chce, abys připojil peněženku a podepsal oprávnění („approve“ / transakci) pro „ověření nároku“ na odměnu.", isScam: true, explanation: "Podpis škodlivé transakce nebo oprávnění může umožnit okamžité vybrání peněženky." },
+                { text: "Někdo po tobě chce 12 nebo 24 slov (seed phrase) k peněžence kvůli ověření nebo obnově.", isScam: true, explanation: "Seed phrase je hlavní klíč k peněžence – nikdy ji nikam nezadávej." },
+                { text: "Někdo ti pošle QR kód a tvrdí, že ho máš naskenovat v aplikaci pro „ověření“ nebo přihlášení.", isScam: true, explanation: "Naskenováním cizího přihlašovacího QR kódu můžeš předat přístup ke svému účtu." },
+                { text: "Kupující na bazaru ti pošle odkaz na „vyzvednutí platby“ a chce číslo karty, expiraci a CVC kód.", isScam: true, explanation: "Pro přijetí peněz se nikdy nezadává CVC kód ani platební údaje jako při platbě." },
+                { text: "Reklama ve vyhledávači vede na podvodnou kopii známé stránky se sponzorovaným odkazem a podvrženou doménou.", isScam: true, explanation: "Útočníci často platí reklamy na falešné weby, aby byli nahoře ve výsledcích." },
+                { text: "Někdo ti po převzetí kamarádova účtu píše, že potřebuje rychle půjčit peníze nebo přeposlat ověřovací kód.", isScam: true, explanation: "Útočníci zneužívají napadené účty – vždy si žádost ověř jiným kanálem." },
+                { text: "Falešná SMS nebo e-mail se tváří jako dopravce či úřad a žádá malý doplatek přes odkaz.", isScam: true, explanation: "Smishing a phishing s malým poplatkem slouží ke krádeži karetních údajů." },
+                { text: "Někdo po tobě chce jednorázový SMS nebo autentizační kód, který ti právě přišel.", isScam: true, explanation: "Jednorázové kódy slouží k potvrzení citlivé akce – předáním je dáš útočníkovi." },
+                { text: "Někdo ti nabízí „nedetekovatelný cheat“ nebo „hack“ v zaheslovaném archivu s návodem na vypnutí ochrany.", isScam: true, explanation: "Zaheslované archivy a vypínání ochrany jsou častou cestou, jak šířit infostealery." },
+                { text: "Někdo ti píše vyděračskou zprávu, že má tvoje soukromé údaje nebo fotky a chce zaplatit, jinak je zveřejní.", isScam: true, explanation: "Na vydírání neplať, důkazy si ulož, účet zablokuj a obrať se na dospělé nebo policii." },
+                { text: "Stránka vypadá jako známý obchod nebo služba, ale používá podvrženou doménu nebo záměnu podobných znaků.", isScam: true, explanation: "Vždy kontroluj přesnou doménu před zadáním hesla nebo citlivých údajů." },
+                { text: "Před přihlášením si zkontroluješ přesnou doménu v adresním řádku a použiješ správce hesel.", isScam: false, explanation: "Správce hesel navíc nevyplní heslo na falešné doméně, která neodpovídá uloženému webu." },
+                { text: "Používáš hardwarový klíč nebo autentizační aplikaci (místo přeposílání kódů) a kontroluješ aktivní relace.", isScam: false, explanation: "Silné dvoufázové ověření a hlídání aktivních relací výrazně zvyšuje bezpečnost účtu." },
+                { text: "Nainstaluješ bezpečnostní aktualizaci systému i prohlížeče hned po vydání a omezíš zbytečná oprávnění aplikací.", isScam: false, explanation: "Aktualizace záplatují známé zranitelnosti a omezení oprávnění snižuje dopad případného průniku." },
+                { text: "U důležitých účtů máš nastavené záložní kódy na bezpečném místě a nepoužíváš stejné heslo na více webech.", isScam: false, explanation: "Oddělená hesla a bezpečně uložené záložní kódy chrání přístup k účtu." },
+                { text: "Přijde ti e-mail z adresy, která vypadá podobně jako oficiální doména, ale má navíc slovo v subdoméně před lomítkem či tečkou.", isScam: true, explanation: "Útočníci často dávají značku do subdomény (např. bezpecnost-ucet.neznamy-web.cz) – rozhodující je hlavní doména." },
+                { text: "Cizí web tě přesměruje na přihlašovací okno uvnitř běžné stránky místo oficiálního přihlášení.", isScam: true, explanation: "Falešná modální okna uvnitř webu mohou imitovat přihlášení a krást hesla." }
             ]
         };
 
@@ -359,10 +452,11 @@
         ];
 
         let situations = [];
+        let currentGrade = 3;
         let score = 0;
         let lives = 3;
         let round = 1;
-        let maxRounds = 8;
+        let maxRounds = 14;
         let streak = 0;
         let current = null;
         let used = [];
@@ -377,18 +471,17 @@
         }
 
         function startGame(grade) {
-            if (grade <= 4) {
-                situations = [...questions.easy];
-                maxRounds = 7;
-            } else if (grade <= 6) {
-                situations = [...questions.medium];
-                maxRounds = 8;
+            currentGrade = grade;
+
+            if (grade <= 5) {
+                situations = [...questions.young];
+                maxRounds = 14;
             } else if (grade <= 8) {
-                situations = [...questions.hard];
-                maxRounds = 10;
+                situations = [...questions.mid];
+                maxRounds = 14;
             } else {
                 situations = [...questions.hard];
-                maxRounds = 12;
+                maxRounds = 16;
             }
 
             score = 0;
@@ -422,7 +515,25 @@
 
         function loadQuestion() {
             current = getSituation();
-            document.getElementById('situation').textContent = current.text;
+
+            const visualBox = document.getElementById('visualBox');
+            const situationEl = document.getElementById('situation');
+
+            situationEl.classList.remove('young', 'mid-detailed');
+
+            if (currentGrade <= 5) {
+                visualBox.innerHTML = art[current.art] || art.scamAlert;
+                visualBox.classList.add('active');
+                situationEl.classList.add('young');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.remove('active');
+                if (currentGrade <= 8) {
+                    situationEl.classList.add('mid-detailed');
+                }
+            }
+
+            situationEl.textContent = current.text;
             document.getElementById('feedback').style.display = 'none';
             document.getElementById('explanation').style.display = 'none';
             document.getElementById('motivation').textContent = '';
