@@ -1,3 +1,343 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scam Hunter</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(18, 18, 40, 0.97);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .grade-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .grade-btn {
+            padding: 13px 8px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            transition: transform 0.1s ease;
+        }
+
+        .grade-btn.full-width {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .grade-btn small {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .grade-btn:active { transform: scale(0.96); }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.06);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+        }
+
+        .lives { color: #ff6b6b; letter-spacing: 1px; font-size: 1.1rem; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .visual-box {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .visual-box.active {
+            display: flex;
+        }
+
+        .visual-box svg {
+            width: 100%;
+            max-width: 260px;
+            height: 120px;
+        }
+
+        .situation {
+            background: rgba(255,255,255,0.07);
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+            font-size: 1.05rem;
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+        }
+
+        .situation.young {
+            font-size: 1.02rem;
+            line-height: 1.4;
+            min-height: 76px;
+            padding: 14px;
+        }
+
+        .situation.mid-detailed {
+            font-size: 0.98rem;
+            line-height: 1.58;
+            min-height: 132px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 14px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-scam { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .btn-safe { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        button:active { transform: scale(0.96); }
+
+        .feedback {
+            text-align: center;
+            padding: 11px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(56, 239, 125, 0.15);
+            color: #38ef7d;
+            display: block;
+        }
+
+        .feedback.wrong {
+            background: rgba(255, 65, 108, 0.15);
+            color: #ff6b6b;
+            display: block;
+        }
+
+        .motivation {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #feca57;
+            margin-bottom: 8px;
+            min-height: 18px;
+            font-weight: 600;
+        }
+
+        .explanation {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            display: none;
+            margin-bottom: 12px;
+        }
+
+        .next-btn, .restart-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .next-btn { display: none; }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .intro-text, .end-text {
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .final-score {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 6px 0 2px;
+            color: #feca57;
+            font-weight: bold;
+        }
+
+        .medal {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tips {
+            background: rgba(255,255,255,0.05);
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 0.87rem;
+            line-height: 1.45;
+            margin-top: 12px;
+        }
+
+        .tips li {
+            margin-bottom: 5px;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ÚVOD – výběr ročníku -->
+        <div id="intro" class="screen active">
+            <h1>Scam Hunter</h1>
+            <div class="subtitle">Poznej podvody na internetu</div>
+            <div class="intro-text">Vyber svůj ročník:</div>
+
+            <div class="grade-grid">
+                <button class="grade-btn" onclick="startGame(3)">3. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(4)">4. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(5)">5. ročník<br><small>Obrázky • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(6)">6. ročník<br><small>Více textu • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(7)">7. ročník<br><small>Více textu • Těžší</small></button>
+                <button class="grade-btn" onclick="startGame(8)">8. ročník<br><small>Více textu • Těžší</small></button>
+                <button class="grade-btn full-width" onclick="startGame(9)">9. ročník<br><small>Expertní úroveň</small></button>
+            </div>
+        </div>
+
+        <!-- HRA -->
+        <div id="game" class="screen">
+            <h1>Scam Hunter</h1>
+
+            <div class="stats">
+                <div>Kolo <span id="round">1</span>/<span id="maxRounds">30</span></div>
+                <div>Skóre: <span id="score">0</span></div>
+                <div class="lives" id="lives">♥♥♥</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 3.3%"></div>
+            </div>
+
+            <div class="visual-box" id="visualBox"></div>
+
+            <div class="situation" id="situation">Načítám...</div>
+
+            <div class="buttons" id="buttons">
+                <button class="btn-scam" onclick="answer(true)">PODVOD</button>
+                <button class="btn-safe" onclick="answer(false)">BEZPEČNÉ</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            <div class="motivation" id="motivation"></div>
+            <div class="explanation" id="explanation"></div>
+            <button class="next-btn" id="nextBtn" onclick="nextRound()">Další otázka →</button>
+        </div>
+
+        <!-- KONEC -->
+        <div id="end" class="screen">
+            <h1>Konec hry</h1>
+            <div class="final-score" id="finalScore">0</div>
+            <div class="medal" id="medal"></div>
+            <div class="end-text" id="endMessage"></div>
+
+            <div class="tips">
+                <b>Pamatuj si:</b>
+                <ul>
+                    <li>Nikdy nepřipojuj peněženku na neznámé stránky</li>
+                    <li>Nekupuj účty ani „generátory“ od cizích lidí</li>
+                    <li>Vždy kontroluj přesnou adresu (doménu) stránky</li>
+                    <li>Když si nejsi jistý, poraď se s dospělým</li>
+                </ul>
+            </div>
+            <br>
+            <button class="restart-btn" onclick="showIntro()">Hrát znovu</button>
+        </div>
+    </div>
+
     <script>
         const art = {
             hackerSteal: `
@@ -265,4 +605,44 @@
             } else {
                 lives--;
                 streak = 0;
-                feedback.textContent = '✗ Špatně
+                feedback.textContent = '✗ Špatně. Ztrácíš 1 život.';
+                feedback.className = 'feedback wrong';
+                motivation.textContent = '';
+                if (navigator.vibrate) navigator.vibrate(150);
+            }
+
+            explanation.textContent = current.explanation;
+            explanation.style.display = 'block';
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+            updateStats();
+        }
+
+        function endGame() {
+            document.getElementById('finalScore').textContent = score + ' bodů';
+
+            let medal = '';
+            let msg = '';
+            const maxScore = maxRounds * 10;
+
+            if (score >= maxScore * 0.9) {
+                medal = '🏆 SCAM HUNTER';
+                msg = 'Perfektní! Jsi opravdový lovec podvodů.';
+            } else if (score >= maxScore * 0.7) {
+                medal = '🥇 ZLATÁ MEDAILE';
+                msg = 'Výborný výsledek!';
+            } else if (score >= maxScore * 0.5) {
+                medal = '🥈 STŘÍBRNÁ MEDAILE';
+                msg = 'Dobrá práce! Ještě trochu tréninku.';
+            } else {
+                medal = '🥉 BRONZOVÁ MEDAILE';
+                msg = 'Neva, zkus to znovu. Příště to bude lepší!';
+            }
+
+            document.getElementById('medal').textContent = medal;
+            document.getElementById('endMessage').textContent = msg;
+            showScreen('end');
+        }
+    </script>
+</body>
+</html>
